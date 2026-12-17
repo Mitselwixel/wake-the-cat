@@ -81,6 +81,8 @@ def main(argv=None):
         data = handle.read()
     if len(data) > MAX_BYTES:
         fail(f"picture is {len(data)} bytes, over the 1 MiB gate", code=4)
+    if not data.endswith(b"\xff\xd9"):
+        fail("picture is truncated (missing FFD9 end-of-image marker)", code=2)
     width, height = jpeg_dimensions(data)
     if (width, height) != (EXPECTED_WIDTH, EXPECTED_HEIGHT):
         fail(f"picture is {width}x{height}, gate wants 1024x1024", code=3)
